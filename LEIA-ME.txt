@@ -1,0 +1,96 @@
+==========================================================================
+                PDV MERCADINHO  v1.1  -  Manual rápido
+==========================================================================
+
+INSTALAÇÃO (Windows)
+--------------------
+1. Instale o Python 3 (python.org) marcando "Add Python to PATH".
+2. Coloque esta pasta onde quiser (ex.: C:\PDV).
+3. Dê dois cliques em  iniciar.bat
+   (na 1a vez ele instala sozinho o componente windows-curses).
+4. Login inicial:  usuário  admin   senha  admin
+   -> Troque a senha logo no menu  S - Trocar minha senha.
+
+Obs.: use Python 3.12, 3.13 ou 3.14 (o 3.15 ainda nao tem o componente de tela).
+Linux/Mac: rode  python3 pdv.py  num terminal de pelo menos 80x24.
+
+PRIMEIROS PASSOS
+----------------
+1. Menu 9 > 1  Dados da loja (nome, CNPJ, endereço do cupom).
+2. Menu 8      Cadastre os operadores de caixa (nível "operador")
+               e o gerente (nível "gerente").
+3. Menu 3      Cadastre os produtos (INS = novo) ou importe a planilha:
+               F5 Importar CSV -> use o modelo  produtos_exemplo.csv
+               (abre no Excel; colunas separadas por ponto e vírgula).
+4. Menu 2 > 1  Abra o caixa com o fundo de troco.
+5. Menu 1      Frente de caixa. Pronto para vender!
+
+FRENTE DE CAIXA (menu 1)
+------------------------
+  Leitor de código de barras: só bipar (ele já manda o ENTER).
+  ENTER   lança o código digitado        3*código  lança 3 unidades
+  F2      consulta preço                 F3        busca pelo nome
+  F4      quantidade do próximo item     F5        desconto no item
+  F6      cancela item                   F7        desconto na venda
+  F8      cliente (obrigatório p/ fiado) F10       finaliza / pagamento
+  ESC     cancela a venda / volta ao menu
+
+  Pagamento: tecle o número da forma (1 Dinheiro, 2 PIX, 3 Débito,
+  4 Crédito, 5 Vale-alimentação, 6 Fiado). Dá para misturar formas.
+  O troco é calculado sozinho. DEL remove o último pagamento lançado.
+
+  Produtos com unidade KG pedem o peso. Etiquetas de balança (EAN-13
+  começando com 2) são lidas automaticamente - ajuste em Menu 9 > 4.
+
+MOUSE
+-----
+  Clique nas opções dos menus, nas linhas das listas (duplo clique abre),
+  nos campos dos formulários e nos atalhos das barras de baixo
+  (F10 Pagar, ESC Volta...). A rodinha rola listas e relatórios.
+  Se o mouse não responder no Windows: clique com o botão direito na
+  barra de título > Propriedades/Configurações e desative a
+  "Edição Rápida" (QuickEdit).
+
+PERMISSÕES
+----------
+  operador : frente de caixa, caixa, clientes/receber fiado
+  gerente  : tudo, menos usuários. Autoriza cancelamentos, descontos
+             acima do limite e fiado acima do limite (pede a senha dele)
+  admin    : tudo
+
+CAIXA (menu 2)
+--------------
+  Abertura, sangria, suprimento, leitura X (parcial), fechamento com
+  conferência do dinheiro (mostra sobra/falta), consulta de vendas do
+  dia com 2a via e cancelamento (devolve os produtos ao estoque).
+
+IMPRESSÃO
+---------
+  Todo cupom é salvo como texto na pasta  cupons\  (mesmo sem impressora).
+  Menu 9 > 2, campo "Destino":
+     PADRAO          impressora padrão do Windows
+     LPT1            porta da impressora
+     \\PC\TERMICA    impressora térmica compartilhada (Epson, Elgin,
+                     Bematech, Daruma...) em modo RAW/Genérico-Somente texto
+  Use Menu 9 > 6 para imprimir um teste.
+
+BACKUP
+------
+  Backup automático diário na pasta  backups\  (guarda os últimos 30).
+  Menu 9 > 5 faz um backup na hora. Copie a pasta backups para um
+  pendrive ou nuvem com frequência!
+  Restaurar: feche o sistema e copie o backup para esta pasta com o
+  nome  pdv.db.
+
+ARQUIVOS
+--------
+  pdv.db        banco de dados (TUDO fica aqui - não apague!)
+  cupons\       cupons, fechamentos, comprovantes
+  relatorios\   planilhas exportadas (F6 nos relatórios)
+  erros.log     registro de erros inesperados (se houver)
+
+IMPORTANTE
+----------
+  Este sistema emite CUPOM NÃO FISCAL. A emissão de NFC-e/SAT exige
+  certificado digital, credenciamento na SEFAZ e um emissor homologado.
+==========================================================================

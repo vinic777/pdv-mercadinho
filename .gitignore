@@ -1,0 +1,12 @@
+# Dados da loja (nunca publicar)
+pdv.db
+pdv.db-journal
+backups/
+cupons/
+relatorios/
+erros.log
+produtos.csv
+
+# Python
+__pycache__/
+*.pyc
